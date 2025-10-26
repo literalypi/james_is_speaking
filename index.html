@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction of the Shameless king</title>
+    <style>
+        /* CSS Variables for Light Mode */
+        :root {
+            --bg-color-main: #E7E8E0;
+            --bg-color-light: #E1DED6;
+            --bg-color-accent: #CFC8BE;
+            --text-color: #5A4D41; /* Suitable text color for light background */
+            --border-color: #B6C0C1;
+            --hover-color: #B6C0C1;
+            --link-color: #7E6957;
+        }
+
+        /* CSS Variables for Dark Mode */
+        .dark-mode {
+            --bg-color-main: #1E1D1D;
+            --bg-color-light: #303031;
+            --bg-color-accent: #5A4D41;
+            --text-color: #867C70; /* Your preferred text color */
+            --border-color: #7E6957;
+            --hover-color: #5A4D41;
+            --link-color: #CFC8BE;
+        }
+
+        body {
+            font-family: monospace; /* Minimalist font */
+            background-color: var(--bg-color-main);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--text-color);
+            text-transform: uppercase;
+        }
+
+        .content-section {
+            background-color: var(--bg-color-light);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .extra-note {
+            font-style: italic;
+            border-left: 3px solid var(--border-color);
+            padding-left: 10px;
+            margin-top: 20px;
+        }
+
+        .mode-toggle {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+            background-color: var(--bg-color-accent);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 3px;
+        }
+
+        .mode-toggle:hover {
+            background-color: var(--hover-color);
+        }
+
+        /* Vertical Scrolling Text */
+        .scrolling-text {
+            position: fixed;
+            top: 0;
+            right: -50px; /* Start off-screen */
+            height: 100vh;
+            width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(90deg) translate(0, -50%);
+            transform-origin: top left;
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--border-color);
+            opacity: 0.1;
+            pointer-events: none;
+            white-space: nowrap;
+            animation: scroll-spam 20s linear infinite;
+        }
+
+        @keyframes scroll-spam {
+            0% { transform: rotate(90deg) translate(0, -50px); }
+            100% { transform: rotate(90deg) translate(-100vh, -50px); }
+        }
+
+        /* Buttons for Side Quest and Music */
+        .action-button {
+            padding: 10px 15px;
+            cursor: pointer;
+            background-color: var(--bg-color-accent);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 3px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .action-button:hover {
+            background-color: var(--hover-color);
+        }
+
+        #result-display {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px dashed var(--border-color);
+            background-color: var(--bg-color-light);
+            min-height: 20px;
+        }
+
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="mode-toggle" onclick="toggleDarkMode()">Dark/Light Mode</button>
+
+    <div class="scrolling-text">I love Ballantine's &nbsp;&nbsp;&nbsp; I love Ballantine's &nbsp;&nbsp;&nbsp; I love Ballantine's &nbsp;&nbsp;&nbsp; I love Ballantine's &nbsp;&nbsp;&nbsp; I love Ballantine's</div>
+
+    <header>
+        <h1>Introduction of the Shameless king</h1>
+    </header>
+
+    <div class="content-section">
+        <h2>About Me</h2>
+        <p><strong>Preferred Name:</strong> <span id="preferred-name">James</span> (Click to change to Aaron)</p>
+        <p><strong>Pronouns:</strong> he/they/she</p>
+        <p><strong>Sexuality:</strong> genderfluid - abrosexual</p>
+    </div>
+
+    <div class="content-section">
+        <h2>Likes / Dislikes</h2>
+        <p><strong>Likes:</strong> drawing, reading fanfics, blueberries, fresh milk, chocolate, dark rooms, Ballantine's</p>
+        <p><strong>Dislikes:</strong> lemon, strawberry, orange, jogging, high temperature</p>
+    </div>
+
+    <div class="extra-note">
+        <p>I am not innocent, but I am not problematic</p>
+        <p>I will tickle your feet if I feel like it</p>
+        <p>The sun will burn my skin if it's over 29°C</p>
+    </div>
+
+    <div class="content-section">
+        <h2>Random Entertainment</h2>
+        <button class="action-button" onclick="randomSideQuest()">Get Random Side Quest/Fact</button>
+        <button class="action-button" onclick="randomSong()">My Favorite Music (Random)</button>
+        <div id="result-display">Click one of the buttons above!</div>
+    </div>
+
+    <script>
+        // Dark/Light Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            // Save state to localStorage
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // Check saved dark/light mode state
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Name Toggle
+        document.getElementById('preferred-name').addEventListener('click', function() {
+            const currentName = this.textContent.trim();
+            this.textContent = (currentName === 'James') ? 'Aaron' : 'James';
+        });
+
+        // List of Side Quests/Facts
+        const sideQuests = [
+            "Fact: An adult pig can run for 7 minutes straight if stimulated enough.",
+            "Fact: If you keep a goldfish in a dark room, it will turn white.",
+            "Fact: Carrots were originally purple or white, not orange.",
+            "Fact: Honey never spoils. The oldest sample found was 5,500 years old.",
+            "Fact: You cannot sneeze while you are asleep. (Try it!)",
+            "Fact: A blue whale can produce a sound louder than a jet engine, up to 188 decibels.",
+            "Fact: There is a company in Japan that makes eel-flavored ice cream.",
+            "Fact: Bananas are technically berries, while strawberries are not.",
+            "Fact: Earth is the only planet in the solar system not named after a god or goddess.",
+            "Quest: Find an unpaired sock within 30 seconds.",
+            "Quest: Say 'I love Ballantine's' in a robot voice.",
+            "Quest: Draw a frog riding a bicycle and place it on your head.",
+            "Fact: 'Ghosting' (disappearing from a relationship) is a term that emerged in the 1990s, but the behavior is much older.",
+        ];
+
+        // Random Side Quest function
+        function randomSideQuest() {
+            const randomIndex = Math.floor(Math.random() * sideQuests.length);
+            document.getElementById('result-display').innerHTML = `<strong>Side Quest/Fact:</strong> ${sideQuests[randomIndex]}`;
+        }
+
+        // List of Songs
+        const songs = [
+            "Let the world burn (Chris Grey)",
+            "Take a slice (Glass Animals)",
+            "Angel (Massive Attack)",
+            "Oh! (Girls' Generation)",
+            "Solo tu (Highland)",
+            "Nuestra Cancion (Monsieur Perine, Vicente Garcia)",
+            "Home (Isabel LaRosa)",
+            "A night to remember (beabadoobee, Laufey)",
+            "We are the people (Empire of the sun)",
+            "Love you to the end (And One)",
+            "Suivre le soleil (Vanille)"
+        ];
+
+        // Random Song function
+        function randomSong() {
+            const randomIndex = Math.floor(Math.random() * songs.length);
+            document.getElementById('result-display').innerHTML = `<strong>My Favorite Music:</strong> ${songs[randomIndex]} (Look it up!)`;
+        }
+    </script>
+
+</body>
+</html>
